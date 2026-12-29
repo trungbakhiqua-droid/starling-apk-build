@@ -1,0 +1,12 @@
+{
+  "sunrise.server.clients_only": "Máy chủ này dành cho client Sunrise: %s",
+  "sunrise.mods.screen.sunrise.authors": "Những người đóng góp cho Sunrise",
+  "sunrise.mods.screen.sunrise.description": "Sunrise là bản cài đặt lại bằng Rust của Minecraft: Java Edition. Các mod trong thư mục sunrise-mods sẽ mở rộng trò chơi.",
+  "sunrise.extras.mod_audio_streams": "Luồng âm thanh mod",
+  "sunrise.extras.mod_audio_streams.tooltip": "Mod có thể phát âm thanh do chúng tạo ra (trò chuyện thoại, radio, trình phát nhạc). Khi tắt, toàn bộ âm thanh này sẽ không phát.",
+  "sunrise.get_the_game.about": "Đây là trò chơi mà trình khởi chạy Sunrise cài đặt và khởi động. Tự nó không có tệp nào của Minecraft nên không thể tự chạy.",
+  "sunrise.get_the_game.button": "Tải trình khởi chạy",
+  "sunrise.get_the_game.download": "Tải trình khởi chạy tại %s, sau đó nhấn Chơi ở đó.",
+  "sunrise.get_the_game.minecraft": "Sunrise cần bản sao Minecraft: Java Edition của riêng bạn. Trình khởi chạy sẽ đăng nhập và chuẩn bị các tệp trò chơi từ đó.",
+  "sunrise.get_the_game.title": "Khởi động Sunrise từ trình khởi chạy"
+}
