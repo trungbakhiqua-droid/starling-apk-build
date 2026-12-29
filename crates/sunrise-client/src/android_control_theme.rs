@@ -12,6 +12,7 @@
 //! (the launcher's logical pixels) and give every interactive widget a stable
 //! `id`. Clicks run the same layout with [`Ui::dry`] and read [`Ui::hit`]: one
 //! function draws and hit-tests, so they never disagree.
+use crate::android_launcher_vi::ui_text;
 use crate::hud::{HudAtlas, HudBatch, Rect};
 use ab_glyph::{Font as _, FontRef, PxScale, ScaleFont as _};
 use std::{cell::RefCell, collections::HashMap, path::Path};
@@ -833,6 +834,8 @@ impl<'a> Ui<'a> {
     }
 
     pub fn fit_text(&self, face: Face, size: f32, text: &str, width: f32) -> String {
+        let translated = ui_text(text);
+        let text = translated.as_ref();
         if text.is_empty() || width <= 0.0 {
             return String::new();
         }
@@ -1337,6 +1340,8 @@ impl<'a> Ui<'a> {
     // ---- text ----
     /// The advance of `text` in dp.
     pub fn measure(&self, face: Face, size: f32, text: &str) -> f32 {
+        let translated = ui_text(text);
+        let text = translated.as_ref();
         let px = (size * self.density * 4.0).round() / 4.0;
         with_cache(self.atlas, |c| {
             let font = c.fonts.face(face);
@@ -1367,6 +1372,8 @@ impl<'a> Ui<'a> {
         color: u32,
         text: &str,
     ) -> f32 {
+        let translated = ui_text(text);
+        let text = translated.as_ref();
         let px = (size * self.density * 4.0).round() / 4.0;
         let real = color >> 24 != 0;
         let (x0, y0) = (self.px_x(x), self.px_y(y));
@@ -2057,6 +2064,8 @@ pub fn draw_boot_log(atlas: &HudAtlas, batch: &mut HudBatch, logs: &[String]) {
 /// The lines `text` wraps into at `max_w`, word-wise; a word wider than
 /// `max_w` on its own breaks at the edge.
 fn wrapping_lines(ui: &Ui, face: Face, size: f32, text: &str, max_w: f32) -> Vec<String> {
+    let translated = ui_text(text);
+    let text = translated.as_ref();
     let mut lines = Vec::new();
     let mut line = String::new();
     for word in text.split(' ') {

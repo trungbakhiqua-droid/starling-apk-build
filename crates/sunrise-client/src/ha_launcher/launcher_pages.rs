@@ -232,74 +232,10 @@ impl AnimState {
 }
 
 #[derive(Clone, Copy, PartialEq)]
-
-fn l(en: &'static str) -> &'static str {
-    if sunrise_game_data::lang::code() == "vi_vn" {
-        match en {
-            "Play" => "Chơi",
-            "Mods" => "Mod",
-            "Resource Pack" => "Gói tài nguyên",
-            "Shaders" => "Shader",
-            "Installed" => "Đã cài",
-            "Settings" => "Cài đặt",
-            "Skins" => "Skin",
-            "Back" => "Quay lại",
-            "Close" => "Đóng",
-            "Discord" => "Discord",
-            "GitHub" => "GitHub",
-            "Your Java worlds, on Android" => "Thế giới Java của bạn, trên Android",
-            "Set up Starling" => "Thiết lập Starling",
-            "Launch" => "Khởi chạy",
-            "Launching..." => "Đang khởi chạy...",
-            "Preparing..." => "Đang chuẩn bị...",
-            "Video Settings" => "Cài đặt Video",
-            "Rendering, resolution and performance" => "Kết xuất, độ phân giải và hiệu năng",
-            "Launcher Settings" => "Cài đặt Launcher",
-            "Theme customization, profiles, DPI scale & preferences" => "Tùy chỉnh giao diện, hồ sơ, tỉ lệ DPI & tùy chọn",
-            "Controls" => "Điều khiển",
-            "HUD touch layout, buttons, sensitivity and profiles" => "Bố cục cảm ứng HUD, nút bấm, độ nhạy và hồ sơ",
-            "Experimental Stuff" => "Tính năng thử nghiệm",
-            "Unstable features. We put the weird shit here." => "Các tính năng chưa ổn định. Nơi chứa những thứ thử nghiệm.",
-            "Diagnostics" => "Chẩn đoán",
-            "Logs, device info and troubleshooting" => "Nhật ký, thông tin thiết bị và khắc phục sự cố",
-            "Account" => "Tài khoản",
-            "Microsoft and Xbox sign-in" => "Đăng nhập Microsoft và Xbox",
-            "Theme" => "Giao diện",
-            "Preset themes, custom solid/accent colors, multi-stop gradients & light/dark mode" => "Giao diện có sẵn, màu đơn/nhấn tùy chỉnh, dải màu & chế độ sáng/tối",
-            "Launcher UI scale (Phone DPI)" => "Tỉ lệ giao diện Launcher (DPI điện thoại)",
-            "Adapts launcher cards, text and buttons to your screen DPI" => "Điều chỉnh thẻ, chữ và nút của launcher theo DPI màn hình",
-            "Disable Launcher Animations" => "Tắt hoạt ảnh Launcher",
-            "Turn off page transitions, nav rail slides, shimmer & modal animations in launcher" => "Tắt chuyển trang, trượt thanh điều hướng, hiệu ứng lấp lánh & hộp thoại",
-            "Disable In-Game Animations" => "Tắt hoạt ảnh trong game",
-            "Turn off animated block textures, chunk fade, view bobbing & HUD animations in-game" => "Tắt texture khối động, mờ dần chunk, rung lắc & hoạt ảnh HUD trong game",
-            "PROFILES, WORKER THREADS & STORAGE" => "HỒ SƠ, LUỒNG XỬ LÝ & LƯU TRỮ",
-            "Isolated game profiles, input mode, CPU worker threads & game folders" => "Hồ sơ game riêng biệt, chế độ nhập, luồng CPU & thư mục game",
-            "Active game profile" => "Hồ sơ game đang dùng",
-            "Each profile isolates its own worlds, mods and options" => "Mỗi hồ sơ tách biệt thế giới, mod và tùy chọn riêng",
-            "Open directly in the game" => "Mở thẳng vào game",
-            "Start in the selected instance. H > Launcher and the pause menu can still open the launcher." => "Khởi động thẳng vào phiên bản đã chọn. H > Launcher và menu tạm dừng vẫn mở được launcher.",
-            "Input host mode" => "Chế độ nhập liệu",
-            "Switch between touchscreen HUD and physical mouse/keyboard" => "Chuyển giữa HUD cảm ứng và chuột/bàn phím vật lý",
-            "Chunk worker thread ceiling" => "Giới hạn luồng xử lý Chunk",
-            "Background worldgen and chunk meshing worker limit" => "Giới hạn luồng tạo thế giới và ghép lưới chunk chạy nền",
-            "Open game & world folders" => "Mở thư mục game & thế giới",
-            "Manage saves, resource packs and mods in Android Files" => "Quản lý bản lưu, gói tài nguyên và mod trong Tệp Android",
-            "Open Files" => "Mở Tệp",
-            "Automatic" => "Tự động",
-            "Off" => "Tắt",
-            "On" => "Bật",
-            "Searching... You can switch tabs while results load." => "Đang tìm kiếm... Bạn có thể chuyển tab trong khi tải kết quả.",
-            _ => en,
-        }
-    } else {
-        en
-    }
-}
-
 pub(super) enum Action {
     Page(Page),
-    ToggleLanguage,
     SettingsCat(SettingsCategory),
+    ToggleLanguage,
     Play,
     ChooseSetupDestination(bool),
     PauseInstall,
@@ -583,7 +519,7 @@ fn toggle(
         x,
         y + (h - 20.0) * 0.5,
         if on { my3_accent() } else { my3_muted() },
-        if on { "Enabled" } else { l("Off") },
+        if on { "Enabled" } else { "Off" },
     );
     let track_x = x + w - 52.0;
     let track_y = y + (h - 26.0) * 0.5;
@@ -1508,7 +1444,7 @@ impl Launcher {
                     } else if compact {
                         "Your Java worlds"
                     } else {
-                        l("Your Java worlds, on Android")
+                        "Your Java worlds, on Android"
                     },
                 );
                 ui.text(
@@ -1559,7 +1495,7 @@ impl Launcher {
                         } else if installed {
                             "Play Minecraft 26.3"
                         } else {
-                            l("Set up Starling")
+                            "Set up Starling"
                         },
                         Action::Play,
                         true,
@@ -1596,7 +1532,7 @@ impl Launcher {
                 header_y,
                 my3_text(),
                 if page == Page::Mods {
-                    l("Mods")
+                    "Mods"
                 } else if page == Page::Shaders {
                     "Shader Packs"
                 } else {
@@ -1829,7 +1765,7 @@ impl Launcher {
                     &mut ui,
                     &mut self.targets,
                     btn_rect,
-                    if enabled { l("Installed") } else { "Install" },
+                    if enabled { "Installed" } else { "Install" },
                     Action::ToggleBundled(id),
                     !enabled,
                 );
@@ -2031,7 +1967,7 @@ impl Launcher {
                     &mut ui,
                     &mut self.targets,
                     [w - 218.0, h - 38.0, 92.0, 28.0],
-                    l("Discord"),
+                    "Discord",
                     Action::Discord,
                     false,
                 );
@@ -2039,7 +1975,7 @@ impl Launcher {
                     &mut ui,
                     &mut self.targets,
                     [w - 118.0, h - 38.0, 92.0, 28.0],
-                    l("GitHub"),
+                    "GitHub",
                     Action::Repository,
                     false,
                 );
@@ -2110,7 +2046,7 @@ impl Launcher {
                 x + 22.0,
                 y + 21.0,
                 my3_text(),
-                l("Set up Starling"),
+                "Set up Starling",
             );
             ui.text(
                 Face::Regular,
@@ -3320,7 +3256,7 @@ impl Launcher {
                         ui,
                         &mut self.targets,
                         [mx + mw - 128.0, btn_y, 110.0, 34.0],
-                        l("Close"),
+                        "Close",
                         Action::FmCloseModal,
                         true,
                     );
@@ -3624,7 +3560,7 @@ impl Launcher {
             ui,
             &mut self.targets,
             [mx + 18.0, my + mh - 48.0, 108.0, 38.0],
-            l("Close"),
+            "Close",
             Action::CloseProjectModal,
             false,
         );
@@ -3824,7 +3760,7 @@ impl Launcher {
             ui,
             &mut self.targets,
             [gx, btn_y, bw3, 36.0],
-            l("Close"),
+            "Close",
             Action::CloseDiagnosticsSummary,
             false,
         );
@@ -3867,44 +3803,44 @@ impl Launcher {
                 content_x,
                 62.0 + slide_y,
                 my3_text(),
-                l("Settings"),
+                "Settings",
             );
 
             let cards: [(Icon, &str, &str, Action); 6] = [
                 (
                     Icon::Monitor,
-                    l("Video Settings"),
-                    l("Rendering, resolution and performance"),
+                    "Video Settings",
+                    "Rendering, resolution and performance",
                     Action::SettingsCat(SettingsCategory::Video),
                 ),
                 (
                     Icon::Gear,
-                    l("Launcher Settings"),
-                    l("Theme customization, profiles, DPI scale & preferences"),
+                    "Launcher Settings",
+                    "Theme customization, profiles, DPI scale & preferences",
                     Action::SettingsCat(SettingsCategory::Launcher),
                 ),
                 (
                     Icon::Gamepad,
-                    l("Controls"),
-                    l("HUD touch layout, buttons, sensitivity and profiles"),
+                    "Controls",
+                    "HUD touch layout, buttons, sensitivity and profiles",
                     Action::SettingsCat(SettingsCategory::Controls),
                 ),
                 (
                     Icon::Flask,
-                    l("Experimental Stuff"),
-                    l("Unstable features. We put the weird shit here."),
+                    "Experimental Stuff",
+                    "Unstable features. We put the weird shit here.",
                     Action::SettingsCat(SettingsCategory::Experimental),
                 ),
                 (
                     Icon::Terminal,
-                    l("Diagnostics"),
-                    l("Logs, device info and troubleshooting"),
+                    "Diagnostics",
+                    "Logs, device info and troubleshooting",
                     Action::SettingsCat(SettingsCategory::Diagnostics),
                 ),
                 (
                     Icon::MicrosoftGrid,
-                    l("Account"),
-                    l("Microsoft and Xbox sign-in"),
+                    "Account",
+                    "Microsoft and Xbox sign-in",
                     Action::Account,
                 ),
             ];
@@ -4136,7 +4072,7 @@ impl Launcher {
                         SettingControl::Toggle(opts.menu_blur > 0, Action::ToggleMenuBlur),
                     ),
                     (
-                        l("Disable In-Game Animations"),
+                        "Disable In-Game Animations",
                         "Turn off animated block textures, chunk fade, hand bobbing & UI transitions completely",
                         SettingControl::Toggle(game_anim_off, Action::ToggleGameAnimations),
                     ),
@@ -4196,7 +4132,7 @@ impl Launcher {
                 };
                 let game_anim_off = c.disable_game_animations || touch_cfg.disable_game_animations;
 
-                let rows: [(&str, &str, SettingControl<'_>); 11] = [
+                let rows: [(&str, &str, SettingControl<'_>); 12] = [
                     (
                         "APPEARANCE, DPI SCALING & MOTION",
                         "Material 3 Expressive theme studio, adaptive phone DPI scaling & animation toggles",
@@ -4204,7 +4140,7 @@ impl Launcher {
                     ),
                     (
                         "Language / Ngôn ngữ",
-                        "Switch between English (US) and Tiếng Việt",
+                        "Switch launcher language between English and Tiếng Việt",
                         SettingControl::Button(
                             if c.language == "vi_vn" {
                                 "Tiếng Việt"
@@ -4216,8 +4152,8 @@ impl Launcher {
                         ),
                     ),
                     (
-                        l("Theme"),
-                        l("Preset themes, custom solid/accent colors, multi-stop gradients & light/dark mode"),
+                        "Theme",
+                        "Preset themes, custom solid/accent colors, multi-stop gradients & light/dark mode",
                         SettingControl::Button(
                             &theme_str,
                             Action::SettingsCat(SettingsCategory::Theme),
@@ -4225,52 +4161,52 @@ impl Launcher {
                         ),
                     ),
                     (
-                        l("Launcher UI scale (Phone DPI)"),
-                        l("Adapts launcher cards, text and buttons to your screen DPI"),
+                        "Launcher UI scale (Phone DPI)",
+                        "Adapts launcher cards, text and buttons to your screen DPI",
                         SettingControl::Button(&ui_scale_str, Action::UiScale, false),
                     ),
                     (
-                        l("Disable Launcher Animations"),
-                        l("Turn off page transitions, nav rail slides, shimmer & modal animations in launcher"),
+                        "Disable Launcher Animations",
+                        "Turn off page transitions, nav rail slides, shimmer & modal animations in launcher",
                         SettingControl::Toggle(
                             c.disable_launcher_animations,
                             Action::ToggleLauncherAnimations,
                         ),
                     ),
                     (
-                        l("Disable In-Game Animations"),
-                        l("Turn off animated block textures, chunk fade, view bobbing & HUD animations in-game"),
+                        "Disable In-Game Animations",
+                        "Turn off animated block textures, chunk fade, view bobbing & HUD animations in-game",
                         SettingControl::Toggle(game_anim_off, Action::ToggleGameAnimations),
                     ),
                     (
-                        l("PROFILES, WORKER THREADS & STORAGE"),
-                        l("Isolated game profiles, input mode, CPU worker threads & game folders"),
+                        "PROFILES, WORKER THREADS & STORAGE",
+                        "Isolated game profiles, input mode, CPU worker threads & game folders",
                         SettingControl::SectionHeader(&profile_str, Icon::Folder),
                     ),
                     (
-                        l("Active game profile"),
-                        l("Each profile isolates its own worlds, mods and options"),
+                        "Active game profile",
+                        "Each profile isolates its own worlds, mods and options",
                         SettingControl::Button(&profile_str, Action::Profile, false),
                     ),
                     (
-                        l("Open directly in the game"),
+                        "Open directly in the game",
                         "Start in the selected instance. H > Launcher and the pause menu can still open the launcher",
                         SettingControl::Toggle(c.open_directly, Action::ToggleOpenDirectly),
                     ),
                     (
-                        l("Input host mode"),
-                        l("Switch between touchscreen HUD and physical mouse/keyboard"),
+                        "Input host mode",
+                        "Switch between touchscreen HUD and physical mouse/keyboard",
                         SettingControl::Button(&input_str, Action::InputHost, false),
                     ),
                     (
-                        l("Chunk worker thread ceiling"),
-                        l("Background worldgen and chunk meshing worker limit"),
+                        "Chunk worker thread ceiling",
+                        "Background worldgen and chunk meshing worker limit",
                         SettingControl::Button(&worker_str, Action::WorkerLimit, false),
                     ),
                     (
-                        l("Open game & world folders"),
-                        l("Manage saves, resource packs and mods in Android Files"),
-                        SettingControl::Button(l("Open Files"), Action::GameFiles, false),
+                        "Open game & world folders",
+                        "Manage saves, resource packs and mods in Android Files",
+                        SettingControl::Button("Open Files", Action::GameFiles, false),
                     ),
                 ];
 
@@ -5580,13 +5516,13 @@ impl Launcher {
                 } else {
                     "vi_vn"
                 };
-                self.catalog.config.language = next.to_string();
-                sunrise_game_data::lang::set(next);
+                self.catalog.config.language = next.to_owned();
+                sunrise_game_data::lang::set(sunrise_game_data::lang::Language::load(&[], next));
                 self.catalog.config.save(&self.home)?;
                 self.catalog.status = if next == "vi_vn" {
-                    "Đã chuyển ngôn ngữ sang Tiếng Việt.".into()
+                    "Đã chuyển ngôn ngữ sang Tiếng Việt.".to_owned()
                 } else {
-                    "Language switched to English (US).".into()
+                    "Language set to English (US).".to_owned()
                 };
             }
             Some(Action::ChooseUiScale(pct)) => {
@@ -7193,6 +7129,8 @@ fn capitalize(s: &str) -> String {
 }
 
 fn wrap_text_lines(ui: &Ui, face: Face, size: f32, text: &str, max_w: f32) -> Vec<String> {
+    let translated = crate::android_launcher_vi::ui_text(text);
+    let text = translated.as_ref();
     let mut lines = Vec::new();
     for raw_line in text.lines() {
         let trimmed = raw_line.trim();
