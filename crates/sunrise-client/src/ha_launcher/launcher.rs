@@ -152,7 +152,7 @@ impl Launcher {
         } else {
             catalog.config.language.as_str()
         };
-        sunrise_game_data::lang::set(lang_code);
+        sunrise_game_data::lang::set(sunrise_game_data::lang::Language::load(&[], lang_code));
         crate::ha_launcher::client::ui_theme::set_ui_scale_percent(catalog.config.ui_scale_percent);
         crate::ha_launcher::client::ui_theme::motion::set_launcher_animations_disabled(
             catalog.config.disable_launcher_animations,

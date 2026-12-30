@@ -392,6 +392,7 @@ pub fn run(app: AndroidApp, home: PathBuf) {
     use winit::event_loop::EventLoop;
     use winit::platform::android::EventLoopBuilderExtAndroid;
     backend::initialize(home.clone());
+    sunrise_game_data::lang::install_crate_files(sunrise_hooks::lang::engine::all());
     APP.with(|slot| *slot.borrow_mut() = Some(app.clone()));
     let mut launcher = launcher::Launcher::new(home);
     let result = EventLoop::builder()
