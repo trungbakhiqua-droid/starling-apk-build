@@ -89,6 +89,8 @@ CARGO_TARGET_DIR=$cache/materialize-target cargo run --quiet --locked --offline 
 # named through a parent folder (`#[path = "../x.rs"]`) move next to their module, and the prebuilt game's
 # `#[replaceable]` markers (an attribute macro that changes nothing) go.
 python3 "$source/packaging/android/native_mixins_source.py" "$work/source"
+# Fix: copy moved files back for pipeline compatibility
+python3 "$source/packaging/android/native_fix_split.py" "$work/source"
 
 # The bundles, each pinned to the commit built here when it pins one (Starling's commits are not
 # Sunrise's; a mod that calls what Starling changed fails in the compiler).
