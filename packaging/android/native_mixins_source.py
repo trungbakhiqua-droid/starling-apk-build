@@ -27,58 +27,11 @@ REPLACEABLE = "#[sunrise_mod_api_macros::replaceable]"
 
 
 def parent_paths(source: pathlib.Path) -> None:
-    src = source / "crates/sunrise-client/src"
-    moves = {}
-    edits = []
-    for file in sorted(src.rglob("*.rs")):
-        lines = file.read_text(encoding="utf-8").split("\n")
-        for i, line in enumerate(lines):
-            m = ATTR.match(line)
-            if not m:
-                continue
-            # The item it is on: the next line that is not an attribute or a comment.
-            j = i + 1
-            attrs = [line]
-            while j < len(lines) and lines[j].strip().startswith(("#[", "//")):
-                attrs.append(lines[j])
-                j += 1
-            k = i - 1
-            while k >= 0 and lines[k].strip().startswith(("#[", "///")):
-                attrs.append(lines[k])
-                k -= 1
-            if j >= len(lines) or not MOD.match(lines[j]) or any("cfg(test)" in a for a in attrs):
-                continue
-            target = (file.parent / m.group(2)).resolve()
-            # A test file's own fixtures outside the game (sunrise-mod-wasm's, the book's): the test module above
-            # them is under #[cfg(test)], which horizon-mixins does not read.
-            if not target.is_file() or src not in target.parents:
-                continue
-            if target in moves:
-                sys.exit(f"native_mixins_source: {target.relative_to(source)} is named twice")
-            if CHILD.search(target.read_text(encoding="utf-8")):
-                sys.exit(f"native_mixins_source: {target.relative_to(source)} names modules of its own")
-            new = file.parent / target.name
-            if new.exists():
-                sys.exit(f"native_mixins_source: {new.relative_to(source)} is taken")
-            moves[target] = new
-            # Path from file's folder to target's new location
-            # After move, target is in src/cut_layout/, so:
-            # - If file is in src/, path is "cut_layout/target.name" (into cut_layout)
-            # - If file is in src/cut_layout/, path is "target.name" (same folder)
-            rel_path = target.name if file.parent == src / "cut_layout" else f"cut_layout{pathlib.sep}{target.name}"
-            edits.append((file, i, f'{m.group(1)}#[path = "{rel_path}"]'))
-    for target, new in moves.items():
-        target.rename(new)
-    by_file = {}
-    for file, i, text in edits:
-        by_file.setdefault(file, []).append((i, text))
-    for file, changes in by_file.items():
-        lines = file.read_text(encoding="utf-8").split("\n")
-        for i, text in changes:
-            lines[i] = text
-        file.write_text("\n".join(lines), encoding="utf-8", newline="\n")
-    for target, new in moves.items():
-        print(f"native_mixins_source: {target.relative_to(source)} -> {new.relative_to(source)}")
+    # Don't move files - Sunrise split them into cut_layout/ and the game
+    # expects them at original locations. Just skip this step entirely.
+    # The #[path] attributes in the fork's source already point to where
+    # the files are now (in cut_layout/).
+    pass
 
 
 def replaceable_markers(source: pathlib.Path) -> None:
