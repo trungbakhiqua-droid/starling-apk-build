@@ -474,6 +474,11 @@ def module_tree(source):
         for name, attribute in declared:
             if attribute:
                 child = (file.parent / attribute).resolve()
+                # Normalize relative to source
+                try:
+                    child = source / child.relative_to(source.resolve().parent)
+                except ValueError:
+                    pass  # child is outside source, keep as is
                 walk(child, f"{path}::{name}", child.name == "mod.rs")
             elif (folder / f"{name}.rs").is_file():
                 walk(folder / f"{name}.rs", f"{path}::{name}", False)
