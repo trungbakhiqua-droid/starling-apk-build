@@ -1,0 +1,48 @@
+[mod]
+id = "verity_ai_starling"
+version = "0.1.0"
+priority = 100
+
+# AI chat mod: `!ai <question>` is cancelled as an outgoing message and the
+# answer from a user-provided provider (OpenAI / Gemini / DeepSeek) is added
+# back as a chat system line. Keys come from `verity_ai_settings.json` in the
+# game dir; nothing is hard-coded.
+
+[[module]]
+id = "verity_ai"
+file = "crates/sunrise-client-gameplay/src/game.rs"
+name = "verity_ai"
+source = "verity_ai.rs"
+
+[[module]]
+id = "verity_ai_native"
+file = "crates/sunrise-client-gameplay/src/game.rs"
+name = "verity_ai_native"
+source = "verity_ai_native.rs"
+
+# Outbound chat: `!ai ...` becomes a provider request; the original message is
+# not sent and the reply lands via the tick hook.
+[[injection]]
+id = "chat_send"
+kind = "HEAD"
+cancellable = true
+target = "sunrise_client_gameplay::game::native_hooks::ClientGame<'_>::native_client_chat"
+helper = "send.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::ClientGame<'_>", value = "&mut *self" },
+  { name = "player_id", ty = "i32", value = "player_id" },
+  { name = "player_uuid", ty = "u128", value = "player_uuid" },
+  { name = "original_message", ty = "&str", value = "original_message" },
+  { name = "message", ty = "&mut String", value = "&mut *message" },
+  { name = "cancel", ty = "&mut bool", value = "&mut *cancel" },
+]
+
+# Once a client tick: append pending AI replies as system chat lines.
+[[injection]]
+id = "chat_tick"
+kind = "HEAD"
+target = "sunrise_client_gameplay::game::native_hooks::ClientGame<'_>::native_client_tick_post"
+helper = "tick.rs"
+bindings = [
+  { name = "game", ty = "&mut crate::game::ClientGame<'_>", value = "&mut *self" },
+]

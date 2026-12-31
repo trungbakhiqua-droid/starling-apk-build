@@ -1,0 +1,49 @@
+// ClientGame::native_client_chat HEAD (cancellable): `!ai <question>` is not
+// sent; a thread asks the configured provider and pushes the answer onto the
+// reply queue. Other messages are sent as usual.
+use std::ops::ControlFlow;
+
+pub fn ai_send(
+    game: &mut crate::game::ClientGame<'_>,
+    _player_id: i32,
+    _player_uuid: u128,
+    original_message: &str,
+    _message: &mut String,
+    cancel: &mut bool,
+) -> ControlFlow<()> {
+    let question = match crate::game::verity_ai::parse_trigger(original_message) {
+        Some(q) => q.to_owned(),
+        None => return ControlFlow::Continue(()),
+    };
+    {
+        let mut inflight = crate::game::verity_ai_native::IN_FLIGHT.lock().unwrap();
+        if inflight.iter().any(|q| *q == question) {
+            return ControlFlow::Break(()); // this ask is already in flight
+        }
+        inflight.push(question.clone());
+    }
+    *cancel = true;
+    let settings = match crate::game::verity_ai::load_settings(&ClientGame::game_dir(game)) {
+        Ok(s) => s,
+        Err(e) => {
+            crate::game::verity_ai_native::REPLIES
+                .lock()
+                .unwrap()
+                .push(format!("verity_ai: {}", e));
+            return ControlFlow::Break(());
+        }
+    };
+    let q = question;
+    std::thread::spawn(move || {
+        let line = match crate::game::verity_ai::ask(&settings, &q) {
+            Ok(answer) => format!("verity_ai: {}", answer),
+            Err(e) => format!("verity_ai: {}", e),
+        };
+        crate::game::verity_ai_native::REPLIES.lock().unwrap().push(line);
+        crate::game::verity_ai_native::IN_FLIGHT
+            .lock()
+            .unwrap()
+            .retain(|x| x != q);
+    });
+    ControlFlow::Break(())
+}
