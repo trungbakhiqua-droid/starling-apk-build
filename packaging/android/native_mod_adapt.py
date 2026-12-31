@@ -473,7 +473,7 @@ def module_tree(source):
         folder = file.parent if owns_folder else file.parent / file.stem
         for name, attribute in declared:
             if attribute:
-                child = file.parent / attribute
+                child = (file.parent / attribute).resolve()
                 walk(child, f"{path}::{name}", child.name == "mod.rs")
             elif (folder / f"{name}.rs").is_file():
                 walk(folder / f"{name}.rs", f"{path}::{name}", False)
