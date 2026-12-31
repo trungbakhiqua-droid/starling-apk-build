@@ -338,10 +338,14 @@ def code(text):
 
 def owners(source):
     """Each top-level module's crate, the first root that declares it."""
+    print("DEBUG: owners scanning...")
     found = {}
     for crate, root in ROOTS.items():
-        for module in MODULE.findall((source / root).read_text(encoding="utf-8")):
+        path = source / root
+        print(f"DEBUG: owners scanning {crate} from {path} exists={path.exists()}")
+        for module in MODULE.findall(path.read_text(encoding="utf-8")):
             found.setdefault(module, crate)
+    print("DEBUG: owners done")
     return found
 
 
