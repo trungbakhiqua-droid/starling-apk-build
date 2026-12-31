@@ -473,12 +473,13 @@ def module_tree(source):
         folder = file.parent if owns_folder else file.parent / file.stem
         for name, attribute in declared:
             if attribute:
-                child = (file.parent / attribute).resolve()
-                # Normalize relative to source: attribute like "cut_layout/file.rs"
+                child = file.parent / attribute
+                # Normalize: child may be absolute (from resolve) or relative
+                # If absolute and under source, convert to relative to source
                 try:
-                    child = source / child.relative_to(source.resolve().parent)
+                    child = child.relative_to(source.resolve())
                 except ValueError:
-                    pass  # child is outside source, keep as is
+                    pass  # child is outside source, keep as is (or should be under source)
                 print(f"DEBUG: walk {path}::{name} from {file} via {attribute} -> {child} exists={child.exists()}")
                 walk(child, f"{path}::{name}", child.name == "mod.rs")
             elif (folder / f"{name}.rs").is_file():
