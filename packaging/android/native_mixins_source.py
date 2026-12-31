@@ -61,7 +61,9 @@ def parent_paths(source: pathlib.Path) -> None:
             if new.exists():
                 sys.exit(f"native_mixins_source: {new.relative_to(source)} is taken")
             moves[target] = new
-            edits.append((file, i, f'{m.group(1)}#[path = "{target.name}"]'))
+            # Path from file's folder to target's new location
+            rel_path = pathlib.Path("..") / target.name if file.parent == src else target.name
+            edits.append((file, i, f'{m.group(1)}#[path = "{rel_path}"]'))
     for target, new in moves.items():
         target.rename(new)
     by_file = {}
