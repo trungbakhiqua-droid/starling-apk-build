@@ -62,9 +62,10 @@ def parent_paths(source: pathlib.Path) -> None:
                 sys.exit(f"native_mixins_source: {new.relative_to(source)} is taken")
             moves[target] = new
             # Path from file's folder to target's new location
-            # If target was at root src/, after move it's in file's parent folder
-            # So path is always just the name (target moved into same folder as file)
-            rel_path = target.name
+            # After move, target is in src/cut_layout/, so:
+            # - If file is in src/, path is "../target.name"
+            # - If file is in src/cut_layout/, path is "target.name" (same folder)
+            rel_path = target.name if file.parent == src else f"..{pathlib.sep}{target.name}"
             edits.append((file, i, f'{m.group(1)}#[path = "{rel_path}"]'))
     for target, new in moves.items():
         target.rename(new)
