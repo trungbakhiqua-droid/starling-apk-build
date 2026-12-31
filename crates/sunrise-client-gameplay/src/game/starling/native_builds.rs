@@ -667,8 +667,11 @@ fn loads_store_builds() -> bool {
 /// This game's own build, the commit its libraries come from, when the APK says it: a mod's
 /// library is for that build alone.
 fn own_build() -> Option<&'static str> {
-    option_env!("SUNRISE_ANDROID_BUILD_COMMIT")
-        .or(option_env!("SUNRISE_GAME_BUILD_ID"))
+    // SUNRISE_GAME_BUILD_ID is the game build native mods target (a fix outside the mod API can
+    # keep the store's libraries of that build). It wins over the checkout's own commit, so an APK
+    # built from an unlisted commit can still use the store's libraries of a listed one.
+    option_env!("SUNRISE_GAME_BUILD_ID")
+        .or(option_env!("SUNRISE_ANDROID_BUILD_COMMIT"))
         .filter(|commit| commit.len() == 40)
 }
 
