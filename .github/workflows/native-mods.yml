@@ -146,6 +146,9 @@ jobs:
         build: ${{ fromJSON(needs.request.outputs.builds) }}
     env:
       NATIVE_CACHE: ${{ github.workspace }}/../native-cache
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}
     steps:
       # No token left in the checkouts: the mods' code is compiled here.
       - uses: actions/checkout@v4
