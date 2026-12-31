@@ -17,10 +17,9 @@ import sys
 ROOTS = {
     "sunrise_client_lib": "crates/sunrise-client/src/client_lib.rs",
     "sunrise_client_render": "crates/sunrise-client-render/src/lib.rs",
-    "sunrise_client_core": "crates/sunrise-client-core/src/lib.rs",
     "sunrise_client_input": "crates/sunrise-client-input/src/lib.rs",
 }
-FOLDERS = ("crates/sunrise-client-render/src/", "crates/sunrise-client-core/src/", "crates/sunrise-client-input/src/")
+FOLDERS = ("crates/sunrise-client-render/src/", "crates/sunrise-client-input/src/")
 OLD_FOLDER = "crates/sunrise-client/src/"
 OLD_ROOT = OLD_FOLDER + "lib.rs"
 # What Sunrise renamed since, and takes the same arguments.
