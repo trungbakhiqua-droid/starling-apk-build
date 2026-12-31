@@ -71,7 +71,7 @@ sed -i "s|^path = \"../sunrise-client/src/android_lib.rs\"\$|path = \"plan-stub.
 : > "$work/source/crates/sunrise-android/plan-stub.rs"
 # horizon-mixins does not look under a file with a conditional attribute of its own, and the game
 # module hangs from this one. The attribute does nothing on Android.
-lib_attr='#![cfg_attr(not(target_os = "android"), forbid(unsafe_code))]'
+lib_attr='#![forbid(unsafe_code)]'
 grep -qxF "$lib_attr" "$work/source/crates/sunrise-client/src/lib.rs" \
   || fail "crates/sunrise-client/src/lib.rs no longer has: $lib_attr"
 grep -vxF "$lib_attr" "$work/source/crates/sunrise-client/src/lib.rs" > "$work/lib.rs"

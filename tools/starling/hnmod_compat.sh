@@ -53,7 +53,7 @@ lib_line='path = "../sunrise-client/src/android_lib.rs"'
 grep -qxF "$lib_line" "$work/source/$manifest" || fail "$manifest no longer has: $lib_line"
 sed -i "s|^path = \"../sunrise-client/src/android_lib.rs\"\$|path = \"plan-stub.rs\"|" "$work/source/$manifest"
 : > "$work/source/crates/sunrise-android/plan-stub.rs"
-lib_attr='#![cfg_attr(not(target_os = "android"), forbid(unsafe_code))]'
+lib_attr='#![forbid(unsafe_code)]'
 grep -qxF "$lib_attr" "$work/source/crates/sunrise-client/src/lib.rs" \
   || fail "crates/sunrise-client/src/lib.rs no longer has: $lib_attr"
 grep -vxF "$lib_attr" "$work/source/crates/sunrise-client/src/lib.rs" > "$work/lib.rs"
