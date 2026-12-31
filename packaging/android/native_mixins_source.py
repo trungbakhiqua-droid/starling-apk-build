@@ -63,9 +63,9 @@ def parent_paths(source: pathlib.Path) -> None:
             moves[target] = new
             # Path from file's folder to target's new location
             # After move, target is in src/cut_layout/, so:
-            # - If file is in src/, path is "../target.name"
+            # - If file is in src/, path is "../target.name" (go up then into cut_layout)
             # - If file is in src/cut_layout/, path is "target.name" (same folder)
-            rel_path = target.name if file.parent == src else f"..{pathlib.sep}{target.name}"
+            rel_path = f"..{pathlib.sep}{target.name}" if file.parent == src else target.name
             edits.append((file, i, f'{m.group(1)}#[path = "{rel_path}"]'))
     for target, new in moves.items():
         target.rename(new)
