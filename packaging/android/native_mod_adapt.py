@@ -474,7 +474,7 @@ def module_tree(source):
         for name, attribute in declared:
             if attribute:
                 child = (file.parent / attribute).resolve()
-                # Normalize relative to source
+                # Normalize relative to source: attribute like "cut_layout/file.rs"
                 try:
                     child = source / child.relative_to(source.resolve().parent)
                 except ValueError:
