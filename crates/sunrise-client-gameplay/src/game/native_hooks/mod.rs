@@ -166,7 +166,7 @@ pub(in crate::game) mod component_hover;
 
 pub(in crate::game) mod client_tick_pre;
 
-pub(in crate::game) mod client_tick_post;
+pub mod client_tick_post;
 
 pub(in crate::game) mod client_stopping;
 
@@ -198,7 +198,7 @@ pub(in crate::game) mod client_chunk_load;
 
 pub(in crate::game) mod client_chat_received;
 
-pub(in crate::game) mod client_chat;
+pub mod client_chat;
 
 pub(in crate::game) mod client_block_changed;
 
