@@ -2,7 +2,7 @@
 // system chat lines, once they have arrived.
 use sunrise_game_data::text::Text;
 
-pub fn ai_tick(game: &mut crate::game::ClientGame<'_>) {
+fn ai_tick(game: &mut crate::game::ClientGame<'_>) {
     let mut pending = crate::game::verity_ai_native::REPLIES.lock().unwrap();
     let lines: Vec<String> = pending.drain(..).collect();
     drop(pending);

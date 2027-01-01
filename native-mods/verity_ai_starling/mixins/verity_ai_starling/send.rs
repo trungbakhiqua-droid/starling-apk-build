@@ -3,7 +3,7 @@
 // reply queue. Other messages are sent as usual.
 use std::ops::ControlFlow;
 
-pub fn ai_send(
+fn ai_send(
     game: &mut crate::game::ClientGame<'_>,
     _player_id: i32,
     _player_uuid: u128,
