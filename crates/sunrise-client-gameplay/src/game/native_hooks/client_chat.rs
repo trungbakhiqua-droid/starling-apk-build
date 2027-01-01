@@ -4,6 +4,7 @@ impl crate::game::ClientGame<'_> {
     /// NeoForge's `ClientChatEvent`: a client is about to send `message`.
     /// `original_message` is immutable; change `message` or set `cancel` to
     /// prevent sending.
+    #[sunrise_mod_api_macros::replaceable]
     pub fn native_client_chat(
         &mut self,
         player_id: i32,
