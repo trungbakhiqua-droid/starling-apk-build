@@ -19,7 +19,7 @@ source = "verity_ai_native.rs"
 id = "chat_send"
 kind = "HEAD"
 cancellable = true
-target = "sunrise_client_gameplay::game::native_hooks::client_chat::ClientGame<'_>::native_client_chat"
+target = "sunrise_client_gameplay::game::native_hooks::client_chat::crate::game::ClientGame<'_>::native_client_chat"
 helper = "send.rs"
 bindings = [
   { name = "game", ty = "&mut crate::game::ClientGame<'_>", value = "&mut *self" },
@@ -33,7 +33,7 @@ bindings = [
 [[injection]]
 id = "chat_tick"
 kind = "HEAD"
-target = "sunrise_client_gameplay::game::native_hooks::client_tick_post::ClientGame<'_>::native_client_tick_post"
+target = "sunrise_client_gameplay::game::native_hooks::client_tick_post::crate::game::ClientGame<'_>::native_client_tick_post"
 helper = "tick.rs"
 bindings = [
   { name = "game", ty = "&mut crate::game::ClientGame<'_>", value = "&mut *self" },
