@@ -1,10 +1,9 @@
-"""Rewrite every `#[path = "..."]` that a module tree actually cannot resolve.
+"""Rewrite every `#[path = "..."]` that horizon-mixins cannot read.
 
-Sunrise split some modules into cut_layout/ and left attributes like
-`#[path = "../../creatures/biome_facts.rs"]` pointing outside their own folder, and
-moved some files away without updating the attribute. For each such attribute, find
-the target by basename anywhere under the crate's src/, copy it next to the including
-file and set the attribute to that name. If the target exists as written, leave it.
+horizon-mixins rejects any attribute containing '.' or '..'. Sunrise leaves several of
+them (files split into cut_layout/, and files whose parent folder is several up). For
+each one, copy the target next to the including file and set the attribute to the bare
+name, so the module reads a file beside it.
 
 Usage: native_fix_split.py SOURCE
 """
@@ -30,23 +29,25 @@ def fix(source: pathlib.Path) -> None:
                 if not m:
                     continue
                 target = (file.parent / m.group(2)).resolve()
-                if target.is_file():
+                if ".." not in m.group(2) and target.is_file():
                     continue
-                # Not where the attribute says: find the file by its name anywhere
-                # in this crate's src/, copy it next to the including file, and
-                # name it there.
+                # horizon-mixins cannot read ".."; find the file by name and copy it
+                # beside the including file.
                 name = pathlib.Path(m.group(2)).name
+                same = file.parent / name
+                if same.is_file():
+                    lines[i] = f'{m.group(1)}#[path = "{name}"]'
+                    changed = True
+                    print(f"native_fix_split: {file.relative_to(source)}: {m.group(2)} -> {name}")
+                    continue
                 found = [p for p in files if p.name == name]
                 if not found:
+                    print(f"native_fix_split: {file.relative_to(source)}: no {name} found")
                     continue
-                target_file = file.parent / name
-                if target_file.exists():
-                    continue
-                found[0].write_bytes(target_file.write_bytes(found[0].read_bytes()) or b"") if False else None
-                target_file.write_bytes(found[0].read_bytes())
+                same.write_bytes(found[0].read_bytes())
                 lines[i] = f'{m.group(1)}#[path = "{name}"]'
                 changed = True
-                print(f"native_fix_split: {file.relative_to(source)}: {m.group(2)} -> {name}")
+                print(f"native_fix_split: {file.relative_to(source)}: {m.group(2)} -> {name} (copied)")
             if changed:
                 file.write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
