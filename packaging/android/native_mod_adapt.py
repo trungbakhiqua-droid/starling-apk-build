@@ -525,6 +525,10 @@ def split_target(target):
 def relocate(target, tree):
     """`target` where the game has its function now, when it moved to another module and is the
     only one of its type and name (or the only free function of its name); otherwise as it was."""
+    # Canonical targets that spell the receiver type through `crate::` (e.g.
+    # `module::crate::game::Type<...>::method`) are already in their final form.
+    if "::crate::" in target:
+        return target
     split = split_target(target)
     if split is None:
         return target
