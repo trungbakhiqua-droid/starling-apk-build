@@ -23,7 +23,7 @@ fn ai_send(
     }
     *cancel = true;
     let _ = message;
-    let settings = match crate::game::verity_ai::load_settings(&ClientGame::game_dir(game)) {
+    let settings = match crate::game::verity_ai::load_settings(&crate::game::ClientGame::game_dir(game)) {
         Ok(s) => s,
         Err(e) => {
             crate::game::verity_ai_native::REPLIES
@@ -43,7 +43,7 @@ fn ai_send(
         crate::game::verity_ai_native::IN_FLIGHT
             .lock()
             .unwrap()
-            .retain(|x| x != q);
+            .retain(|x| *x != q);
     });
     ::core::ops::ControlFlow::Break(())
 }
