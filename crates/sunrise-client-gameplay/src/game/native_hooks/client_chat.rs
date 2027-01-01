@@ -1,5 +1,4 @@
 /// The hook points. Each does nothing in Sunrise.
-#[cfg(feature = "client")]
 impl crate::game::ClientGame<'_> {
     /// NeoForge's `ClientChatEvent`: a client is about to send `message`.
     /// `original_message` is immutable; change `message` or set `cancel` to
