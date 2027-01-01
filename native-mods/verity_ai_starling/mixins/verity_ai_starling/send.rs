@@ -3,12 +3,13 @@
 // reply queue. Other messages are sent as usual.
 fn ai_send(
     game: &mut crate::game::ClientGame<'_>,
-    _player_id: i32,
-    _player_uuid: u128,
+    player_id: i32,
+    player_uuid: u128,
     original_message: &str,
-    _message: &mut String,
+    message: &mut String,
     cancel: &mut bool,
 ) -> ::core::ops::ControlFlow<()> {
+    let _ = (player_id, player_uuid);
     let question = match crate::game::verity_ai::parse_trigger(original_message) {
         Some(q) => q.to_owned(),
         None => return ::core::ops::ControlFlow::Continue(()),
@@ -21,6 +22,7 @@ fn ai_send(
         inflight.push(question.clone());
     }
     *cancel = true;
+    let _ = message;
     let settings = match crate::game::verity_ai::load_settings(&ClientGame::game_dir(game)) {
         Ok(s) => s,
         Err(e) => {
