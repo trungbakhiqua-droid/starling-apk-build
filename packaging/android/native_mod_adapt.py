@@ -386,7 +386,7 @@ def adapt(text, source, modules):
 # Where a module's items are found, from the source as rustfmt leaves it: impl blocks and items start
 # at the line's start, methods four spaces in. Generated module lists must be written out first
 # (sunrise-materialize, native_build.sh).
-CRATES = {"sunrise_client": "crates/sunrise-client/src/lib.rs", **ROOTS}
+CRATES = {"sunrise_client": "crates/sunrise-client/src/lib.rs", "sunrise_client_gameplay": "crates/sunrise-client-gameplay/src/game.rs", **ROOTS}
 ATTRIBUTE = re.compile(r'#\[path\s*=\s*"([^"]+)"\]')
 DECLARED = re.compile(r"(?:pub(?:\([^)]*\))?\s+)?mod (\w+);")
 IMPL = re.compile(r"impl(?:<.*?>)?\s+(?:(.+?)\s+for\s+)?(?:[\w:]+::)?(\w+)")
