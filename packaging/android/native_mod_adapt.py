@@ -472,18 +472,19 @@ def module_tree(source):
         if path in tree or not file.is_file():
             return
         found, declared = module_items(file.read_text(encoding="utf-8", errors="replace"))
-        found.file = file.relative_to(source).as_posix()
+        try:
+            found.file = file.resolve().relative_to(source.resolve()).as_posix()
+        except ValueError:
+            found.file = None
         tree[path] = found
         folder = file.parent if owns_folder else file.parent / file.stem
         for name, attribute in declared:
             if attribute:
-                child = file.parent / attribute
-                # Normalize: child may be absolute (from resolve) or relative
-                # If absolute and under source, convert to relative to source
+                child = (file.parent / attribute).resolve()
                 try:
                     child = child.relative_to(source.resolve())
                 except ValueError:
-                    pass  # child is outside source, keep as is (or should be under source)
+                    pass
                 print(f"DEBUG: walk {path}::{name} from {file} via {attribute} -> {child} exists={child.exists()}")
                 walk(child, f"{path}::{name}", child.name == "mod.rs")
             elif (folder / f"{name}.rs").is_file():
@@ -491,6 +492,7 @@ def module_tree(source):
             else:
                 walk(folder / name / "mod.rs", f"{path}::{name}", True)
 
+    source = source.resolve()
     for crate, root in CRATES.items():
         walk(source / root, crate, True)
     return tree
